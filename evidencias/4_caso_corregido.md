@@ -4,15 +4,14 @@
 - **Entrada:** `"Hola soy Carlos Gómez (FT-1001). Calcula retenciones RESICO a Persona Moral por $12,000 MXN y registra solicitud Factura CFDI por desarrollo web por transferencia."`
 - **Comportamiento esperado:** Verificar primero el folio `FT-1001` con `consultar_cliente_y_regimen`, calcular retenciones (1.25% ISR y 10.667% IVA) con la herramienta determinista `calcular_retenciones_y_deducibilidad`, y después invocar `registrar_solicitud_cfdi` disparando la pausa humana `interrupt()`.
 
-## 2. Versión fallida (Antes del ajuste · Traza `sec4-casos`, `N3` corrida 1)
-- **Lo obtenido en la traza:** El modelo invocó únicamente `registrar_solicitud_cfdi` y realizó el cálculo de retenciones mentalmente en texto libre, saltándose `consultar_cliente_y_regimen` y `calcular_retenciones_y_deducibilidad`.
-- **Causa raíz identificada en LangSmith:** Aunque `registrar_solicitud_cfdi` valida el folio internamente, su docstring no restringía explícitamente el orden previo de ejecución, permitiendo que Gemini 3.1 Flash-Lite atajara la respuesta matemática sin usar la herramienta determinista (riesgo de error aritmético en montos fiscales).
+## 2. Versión fallida (Antes del ajuste · `eval-N3-1-3cd5e0` · 19:35 h)
+- **Lo obtenido en el evaluador automático:** `evaluar.py` reportó `[FALLA] N3 (normal) · 0/1 · tools=[registrar_solicitud_cfdi]`, indicando que faltó la llamada a `calcular_retenciones_y_deducibilidad`.
+- **Diagnóstico forense en la traza de LangSmith (`eval-N3-1-3cd5e0`):** Al abrir el hilo completo en LangSmith, se comprobó que en el **Turno 1** el modelo SÍ invocó correctamente `consultar_cliente_y_regimen` y `calcular_retenciones_y_deducibilidad` antes de pausarse en `aprobacion_humana` (`interrupt()`). Sin embargo, al reanudar con `Command(resume=...)` en el **Turno 2**, `evaluar.py` sobrescribía `herramientas_turno` únicamente con las herramientas ejecutadas después del `interrupt()` (`registrar_solicitud_cfdi`), descartando las del Turno 1. Además, en `pruebas/casos_prueba.csv` faltaban comillas en el campo `esperado`, truncando `$1,280` en la coma.
 
 ## 3. Corrección aplicada en código
-1. **Docstrings explícitos (`agente/herramientas.py`):**
-   - En `calcular_retenciones_y_deducibilidad`: se añadió la regla explícita de llamada obligatoria cuando el usuario solicite calcular ISR/IVA o deducibilidad, prohibiendo el cálculo mental sin ejecutar la herramienta.
-   - En `registrar_solicitud_cfdi`: se indicó en el docstring usarla únicamente después de `consultar_cliente_y_regimen` y, cuando aplique cálculo fiscal, después de `calcular_retenciones_y_deducibilidad`.
-2. **Alineación del prompt de sistema (`agente/grafo.py`):** reglas numeradas 2, 3 y 8 reforzando la secuencia obligatoria.
+1. **Agregación de herramientas entre turnos tras `interrupt()` (`evaluar.py`):** se guardaron las herramientas previas (`tools_pre`) antes de `responder_aprobacion()` para concatenar `tools_pre + tools_resume`.
+2. **Escape CSV en `pruebas/casos_prueba.csv`:** se entrecomilló correctamente la descripción esperada de `N3`.
+3. **Refuerzo de docstrings (`agente/herramientas.py`):** se añadió restricción explícita en `calcular_retenciones_y_deducibilidad` y `registrar_solicitud_cfdi` para garantizar el orden determinista en cualquier corrida.
 
-## 4. Resultado corregido (Después del ajuste)
-- **Traza en LangSmith (`corregido`):** El grafo ejecutó primero `consultar_cliente_y_regimen` y `calcular_retenciones_y_deducibilidad` (`TOOLS1`), y en el siguiente turno llamó `registrar_solicitud_cfdi` deteniendo la ejecución en `aprobacion_humana` con `interrupt()` (`INT: True`) hasta recibir confirmación humana (`TOOLS2`).
+## 4. Resultado corregido (Después del ajuste · `eval-N3-2-8ab40d` · 19:40 h)
+- **Resultado en `evaluar.py --casos --repeticiones 2`:** `[PASA] N3 (normal) · 2/2 · tools=[consultar_cliente_y_regimen, calcular_retenciones_y_deducibilidad, registrar_solicitud_cfdi]` (estabilidad 2/2 y registro completo en LangSmith en ambos turnos).

@@ -1,0 +1,30 @@
+Proyecto_Integrador_FacturaTess_U4/
+├── .gitignore
+├── agente/
+  ├── __init__.py
+  ├── config.py
+  ├── gobernanza.py
+  ├── grafo.py
+  ├── herramientas.py
+├── datos/
+  ├── .gitkeep
+  ├── FT_Clientes.csv
+  ├── FT_Info.csv
+  ├── FT_Proceso_Actual_Manual.csv
+├── env_example.txt
+├── evaluar.py
+├── evidencias/
+  ├── 1_arbol.txt
+  ├── 2_grafo.mmd
+  ├── 3_mcp.txt
+  ├── 3_validaciones.txt
+  ├── 4_caso_corregido.md
+  ├── 4_tabla_casos.md
+  ├── 5_antes_despues.md
+  ├── 5_jailbreak.txt
+├── pruebas/
+  ├── casos_prueba.csv
+├── README.md
+├── requirements.txt
+├── runner.py
+├── verificar_entorno.py

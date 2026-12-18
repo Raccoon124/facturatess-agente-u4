@@ -1,0 +1,7 @@
+﻿Folio_Manual,Fecha,Codigo_Cliente,Cliente_Sintetico,Canal_Entrada,Consulta_o_Solicitud,Tiempo_Atencion_Min,Error_Detectado,Responsable_Manual,Estatus
+MAN-001,2026-10-05,FT-1001,Carlos Gómez,WhatsApp,"Duda cálculo retención Persona Moral + solicitud CFDI $12,000 MXN diseño web",18,Sin error,Asesor Contable,Cerrado
+MAN-002,2026-10-06,FT-1002,Mariana Ruiz,Correo,Consulta si ticket gasolina efectivo $850 MXN es deducible + revisión CFDI,22,Error: olvidó citar regla medio electrónico,Asesor Contable,Corregido
+MAN-003,2026-10-08,FT-1003,Sofía Hernández,WhatsApp,Consulta fecha límite declaración mes si día 17 cae en festivo,15,Sin error (revisó calendario manual),Asesor Jr.,Cerrado
+MAN-004,2026-10-10,FT-1004,Diego Morales,WhatsApp,"Solicitud factura $5,400 MXN (cliente suspendido por falta de pago)",25,Error: tardó en validar estatus en otra hoja,Asesor Jr.,Rechazado
+MAN-005,2026-10-12,FT-1005,Elena Vázquez,Correo,Solicitud asesoría 1-a-1 traducción técnica + consulta planes Pro,16,Sin error,Asesor Contable,Cerrado
+MAN-006,2026-10-14,Prospecto,Visitante Web,WhatsApp,Pregunta requisitos RESICO y precios Plan Freelance Básico,14,Sin error,Asesor Jr.,Cerrado

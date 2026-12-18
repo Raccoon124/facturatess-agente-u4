@@ -1,0 +1,26 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	validar_entrada(validar_entrada)
+	agente(agente)
+	aprobacion_humana(aprobacion_humana)
+	herramientas(herramientas)
+	salida(salida)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> validar_entrada;
+	agente -. &nbsp;aprobacion&nbsp; .-> aprobacion_humana;
+	agente -.-> herramientas;
+	agente -.-> salida;
+	aprobacion_humana --> herramientas;
+	herramientas -.-> agente;
+	herramientas -.-> salida;
+	validar_entrada -. &nbsp;continuar&nbsp; .-> agente;
+	validar_entrada -. &nbsp;bloqueado&nbsp; .-> salida;
+	salida --> __end__;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc

@@ -1,0 +1,25 @@
+# Copia este archivo como .env (sin subir .env a GitHub) y pega tus llaves gratuitas.
+
+# 1) API Key gratuita de Google AI Studio (https://aistudio.google.com -> Get API key)
+LLM_API_KEY=
+
+# Modelo Gemini del nivel gratuito
+CHAT_MODEL=gemini-3.1-flash-lite
+MODELO_RESPALDO=gemini-2.5-flash
+
+# 2) Observabilidad y evaluación en LangSmith (https://smith.langchain.com -> Settings -> API Keys)
+LANGSMITH_API_KEY=
+LANGSMITH_TRACING=true
+LANGSMITH_PROJECT=facturatess-u4
+
+# 3) Servidor MCP en línea (Streamable HTTP sin llaves adicionales)
+MCP_URL=https://mcp.context7.com/mcp
+MCP_NOMBRE=context7
+
+# 4) Límite máximo de pasos por turno en LangGraph
+MAX_PASOS=8
+
+# 5) Canal de notificaciones opcional (ninguno por defecto para corrida directa en consola)
+CANAL=ninguno
+TELEGRAM_TOKEN=
+TELEGRAM_CHAT_ID=

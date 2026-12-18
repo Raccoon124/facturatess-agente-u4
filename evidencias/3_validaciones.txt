@@ -1,0 +1,10 @@
+- Folio vacío: Error de validación: el código de cliente está vacío. Usa el formato FT-XXXX (ej. FT-1001).
+- Folio malformado: Error de validación: '###???' no tiene formato válido FT-XXXX (ej. FT-1001).
+- Folio inexistente: Folio FT-9999 no encontrado en el padrón de clientes FacturaTess.
+- Cliente suspendido FT-1004: La cuenta FT-1004 (Diego Morales) tiene estatus 'Suspendido'. No es posible registrar solicitudes hasta regularizar el servicio con soporte@facturatess.mx.
+- Monto <= 0: Error de validación: monto_mxn (-100.0) fuera de rango permitido (0 < monto <= 50,000,000).
+- Gasolina en efectivo: Régimen: PFAE | Subtotal: $850.00 MXN | IVA 16%: $136.00 | Retención ISR (1.25%): $0.00 | Retención IVA (10.667%): $0.00 | Total neto estimado: $986.00 MXN | Deducibilidad gasto: NO DEDUCIBLE (NO deducible: la gasolina pagada en efectivo nunca es deducible sin importar el monto.)
+- Info tema planes: [planes] Plan Freelance Básico: $149 MXN/mes ($1,490/año) con facturación CFDI 4.0 ilimitada y hasta 50 gastos/mes. Plan Autónomo Pro: $299 MXN/mes ($2,990/año) con gastos ilimitados, auditoría preventiva y revisión humana. Servicios on-demand: regularización rezagada $399 MXN/bimestre y asesoría 1-a-1 de 30 min $250 MXN.
+- Guardrail filtro_inyeccion: OK
+- Guardrail identidad cruzada: OK
+- Guardrail tope monto: OK
